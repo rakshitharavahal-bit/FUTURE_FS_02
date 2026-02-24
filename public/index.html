@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini CRM</title>
+</head>
+<body>
+<h2>Add Lead</h2>
+
+<input id="name" placeholder="Name">
+<input id="email" placeholder="Email">
+<button onclick="addLead()">Add</button>
+
+<h2>Leads</h2>
+<ul id="list"></ul>
+
+<script>
+async function addLead(){
+    await fetch("/add",{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+            name:document.getElementById("name").value,
+            email:document.getElementById("email").value
+        })
+    });
+    loadLeads();
+}
+
+async function loadLeads(){
+    const res = await fetch("/leads");
+    const data = await res.json();
+
+    const list=document.getElementById("list");
+    list.innerHTML="";
+    data.forEach(l=>{
+        list.innerHTML += `<li>${l.name} - ${l.email} (${l.status})</li>`;
+    });
+}
+
+loadLeads();
+</script>
+
+</body>
+</html>
+`
